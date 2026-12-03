@@ -16,10 +16,14 @@ ENTRY = (
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def write_entry(path: str, text: str) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as outfile:
+        outfile.write(text)
+
+
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as outfile:
-        outfile.write(ENTRY)
+    write_entry(OUTPUT_PATH, ENTRY)
 
 
 if __name__ == "__main__":
